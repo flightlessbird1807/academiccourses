@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Login | CS Masters Courses{% endblock %}
+{% block content %}
+<div class="auth-card">
+    <h1>Login</h1>
+    <form method="POST">
+        <label>Email</label>
+        <input type="email" name="email" required>
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button type="submit">Login</button>
+    </form>
+    <p>New user? <a href="{{ url_for('signup') }}">Create account</a></p>
+    <p class="hint">Admin demo: admin@example.com / admin123</p>
+</div>
+{% endblock %}

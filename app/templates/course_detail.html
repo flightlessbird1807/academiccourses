@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} | CS Masters Courses{% endblock %}
+{% block content %}
+<section class="detail-card">
+    <h1>{{ course.title }}</h1>
+    <p class="muted">{{ course.university }}</p>
+    <div class="meta big">
+        <span>Duration: {{ course.duration }}</span>
+        {% if logged_in_user %}
+            <span>Fees: {{ course.fees }}</span>
+        {% else %}
+            <span>Fees: Login to view</span>
+        {% endif %}
+        <span>Average Rating: {% if course.rating_count > 0 %}{{ course.average_rating }}/5 from {{ course.rating_count }} users{% else %}No ratings yet{% endif %}</span>
+    </div>
+
+    {% if logged_in_user %}
+        <p>{{ course.description }}</p>
+    {% else %}
+        <p>{{ course.description[:180] }}{% if course.description|length > 180 %}...{% endif %}</p>
+        <div class="login-gate">
+            <h3>Login required</h3>
+            <p>Please login or create an account to view the complete course content, fees, visitor comments, and rating form.</p>
+            <a class="btn" href="{{ url_for('login', next=url_for('course_detail', course_id=course.id)) }}">Login</a>
+            <a class="btn secondary" href="{{ url_for('signup', next=url_for('course_detail', course_id=course.id)) }}">Create Account</a>
+        </div>
+    {% endif %}
+</section>
+
+{% if logged_in_user %}
+<section class="rating-section">
+    <h2>Rate this Course</h2>
+    <form method="POST" class="rating-form">
+        <input type="hidden" name="action" value="rating">
+        <select name="rating" required>
+            <option value="">Select rating</option>
+            {% for number in range(1, 6) %}
+                <option value="{{ number }}" {% if user_rating == number %}selected{% endif %}>{{ number }} Star{% if number > 1 %}s{% endif %}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Save Rating</button>
+    </form>
+</section>
+
+<section class="comments-section">
+    <h2>Visitor Comments</h2>
+    <form method="POST" class="comment-form">
+        <input type="hidden" name="action" value="comment">
+        <textarea name="comment" rows="4" placeholder="Write your comment" required></textarea>
+        <button type="submit">Submit Comment</button>
+    </form>
+
+    <div class="comments-list">
+        {% for comment in comments %}
+            <div class="comment">
+                <strong>{{ comment.name }}</strong>
+                <span>{{ comment.created_at.strftime('%d %b %Y, %I:%M %p') }}</span>
+                <p>{{ comment.comment }}</p>
+            </div>
+        {% else %}
+            <p>No comments yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% else %}
+<section class="comments-section locked-panel">
+    <h2>Comments and Rating</h2>
+    <p>Login is required to read comments, submit comments, and rate this course.</p>
+    <a class="btn" href="{{ url_for('login', next=url_for('course_detail', course_id=course.id)) }}">Login to Continue</a>
+</section>
+{% endif %}
+{% endblock %}

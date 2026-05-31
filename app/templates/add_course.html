@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Add Course | CS Masters Courses{% endblock %}
+{% block content %}
+<div class="auth-card wide">
+    <h1>Add New Course</h1>
+    <form method="POST">
+        <label>Course Title</label>
+        <input type="text" name="title" required>
+        <label>University</label>
+        <input type="text" name="university" required>
+        <label>Duration</label>
+        <input type="text" name="duration" placeholder="2 years">
+        <label>Fees</label>
+        <input type="text" name="fees" placeholder="$20,000 per year">
+        <label>Description</label>
+        <textarea name="description" rows="6" required></textarea>
+        <button type="submit">Add Course</button>
+    </form>
+</div>
+{% endblock %}

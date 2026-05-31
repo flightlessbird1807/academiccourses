@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Courses | CS Masters Courses{% endblock %}
+{% block content %}
+<section class="hero">
+    <h1>Master Degree Courses in Computer Science</h1>
+    <p>Public users can view course summaries. Login to see full details, comments, and rating options.</p>
+    <form class="search-form" method="GET" action="{{ url_for('index') }}">
+        <input type="text" name="search" placeholder="Search course, university, or description" value="{{ search }}">
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<section class="grid">
+    {% for course in courses %}
+        <article class="card">
+            <h2>{{ course.title }}</h2>
+            <p class="muted">{{ course.university }}</p>
+            <div class="meta">
+                <span>Duration: {{ course.duration }}</span>
+                <span>Rating: {% if course.rating_count > 0 %}{{ course.average_rating }}/5{% else %}No ratings{% endif %}</span>
+            </div>
+            <p>{{ course.description[:120] }}{% if course.description|length > 120 %}...{% endif %}</p>
+            {% if not logged_in_user %}
+                <div class="locked-note">Full fees, complete description, comments, and rating require login.</div>
+            {% endif %}
+            <div class="card-actions">
+                <a class="btn" href="{{ url_for('course_detail', course_id=course.id) }}">View Course</a>
+                <span class="comment-count">{{ course.comment_count }} comments</span>
+            </div>
+        </article>
+    {% else %}
+        <p>No courses found.</p>
+    {% endfor %}
+</section>
+{% endblock %}

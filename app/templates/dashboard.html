@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CS Masters Courses
+<section class="auth-card wide">
+    <h2>My Ratings</h2>
+    {% for rating in my_ratings %}
+        <p><strong><a href="{{ url_for('course_detail', course_id=rating.course_id) }}">{{ rating.course_title }}</a></strong> - {{ rating.rating }}/5</p>
+    {% else %}
+        <p>You have not rated any course yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}
+{% block content %}
+<h1>My Dashboard</h1>
+<p class="muted">Your submitted comments.</p>
+<div class="comments-list">
+    {% for item in my_comments %}
+        <div class="comment">
+            <strong><a href="{{ url_for('course_detail', course_id=item.course_id) }}">{{ item.course_title }}</a></strong>
+            <span>{{ item.created_at.strftime('%d %b %Y, %I:%M %p') }}</span>
+            <p>{{ item.comment }}</p>
+        </div>
+    {% else %}
+        <p>You have not submitted any comments yet.</p>
+    {% endfor %}
+</div>
+
+<section class="auth-card wide">
+    <h2>My Ratings</h2>
+    {% for rating in my_ratings %}
+        <p><strong><a href="{{ url_for('course_detail', course_id=rating.course_id) }}">{{ rating.course_title }}</a></strong> - {{ rating.rating }}/5</p>
+    {% else %}
+        <p>You have not rated any course yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}
